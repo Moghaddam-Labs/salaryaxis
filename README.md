@@ -7,17 +7,18 @@ deployable to AWS or GCP, and fully GDPR-compliant.
 
 Developed by **[Shaz Moghaddam](https://shazmoghaddam.github.io)** · London, UK
 
-[![CI](https://github.com/ShazMoghaddam/salaryaxis/actions/workflows/ci.yml/badge.svg)](https://github.com/ShazMoghaddam/salaryaxis/actions/workflows/ci.yml)
+[![CI](https://github.com/Moghaddam-Labs/salaryaxis/actions/workflows/ci.yml/badge.svg)](https://github.com/Moghaddam-Labs/salaryaxis/actions/workflows/ci.yml)
 [![Python 3.12](https://img.shields.io/badge/python-3.12-blue.svg)](https://python.org)
 [![React 18](https://img.shields.io/badge/react-18-61DAFB.svg)](https://reactjs.org)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 [![GDPR Compliant](https://img.shields.io/badge/GDPR-compliant-green.svg)](#gdpr-compliance)
 
-> **Repository status:** this repo currently holds the configuration, entry points and
-> documentation only. The application source (`api/`, `data/`, `pipeline/`, `frontend/`,
-> `tests/`, `deploy/`) is being restored and will be added in a later release. Until then,
-> the Quick Start below will not run from a fresh clone. CI currently checks the files that
-> are here (Python compiles, config loads, Compose files and demo data are valid).
+> **Repository status:** this repo holds the configuration, entry points, documentation
+> and pitch materials only. The application source (`api/`, `data/`, `pipeline/`,
+> `frontend/`, `tests/`, `deploy/`) is not included, so the Quick Start below will not run
+> from a fresh clone. CI checks the files that are here (Python compiles, config loads,
+> Compose files and demo data are valid). See the [CHANGELOG](CHANGELOG.md) for the
+> original design.
 
 ---
 
@@ -61,7 +62,7 @@ All data sourced from **ONS open datasets** under the Open Government Licence v3
 ## Quick Start
 
 ```bash
-git clone https://github.com/ShazMoghaddam/salaryaxis.git
+git clone https://github.com/Moghaddam-Labs/salaryaxis.git
 cd salaryaxis
 make install
 python main.py          # fetch ONS data → output/*.csv
@@ -69,7 +70,7 @@ make dev-api            # Terminal 1: Flask :8080
 make dev-ui             # Terminal 2: React :3000
 ```
 
-These steps need the full application source, which is being restored (see the status note above).
+These steps need the full application source, which is not included in this repo (see the status note above).
 
 ---
 
