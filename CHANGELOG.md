@@ -1,103 +1,89 @@
-# Changelog — SalaryAxis
+# Changelog
 
-Developed by Shaz Moghaddam (Ethan Shahrooz Moghaddam) · London, UK
-https://github.com/ShazMoghaddam/salaryaxis
+All notable changes to SalaryAxis are documented in this file.
 
-All notable changes documented here.
-Format: [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
----
+> **Note:** this repository holds the configuration, entry points, documentation and
+> pitch materials for SalaryAxis. The application source is not included. The
+> [original design](#original-design) section below records what the full platform
+> was built to do.
 
 ## [Unreleased]
 
-### Security
+## [0.1.0] - 2026-12-03
 
-- Updated requests, Flask, Flask-CORS, python-dotenv and pytest to resolve Dependabot alerts.
-  Recheck the CORS settings when the application source is restored.
+First tagged release. A pre-release of the configuration, documentation and pitch
+materials; the application source is not included.
 
 ### Added
 
-- GitHub Actions CI workflow (`.github/workflows/ci.yml`) on Python 3.12: installs
-  requirements, compiles all Python files, lints for errors with ruff, loads `config.py`,
-  and validates the Docker Compose files and demo CSV. Test suite and Docker build jobs
-  to follow once the application source is restored.
-- CI status badge in the README.
+- GitHub Actions CI on Python 3.12: installs requirements, compiles all Python files,
+  lints with ruff, loads `config.py`, and validates the Docker Compose files and demo CSV.
+- CI status badge and README banner.
+- Executive summary PDF and pitch deck.
 
----
+### Changed
 
-## [1.0.0] — 2026 — Initial Release
+- README now matches what is in the repo, with a clear repository status note.
+- Repository links now point to `Moghaddam-Labs/salaryaxis`.
+- Licence copyright line includes the author signature.
 
-### Phase 7 — GDPR Compliance & Paid Source Integration
+### Security
 
-- `api/middleware/gdpr.py` — IPv4/IPv6 anonymisation, structured JSON audit logging,
-  `scrub_pii()` recursive cleaner, `GDPRMiddleware` Flask hooks, 6 security response headers
-- `api/routes/consent.py` — `GET /consent/status`, `POST /consent/record`, `GET /privacy`
-- `data/sources/paid_sources.py` — `LinkedInSource`, `GlassdoorSource`, `IndeedSource`
-  with `PaidDataSource` interface and 70/30 ONS-blend algorithm. `PaidSourceRegistry`
-  auto-detects configured sources.
-- `frontend/src/components/ConsentBanner.jsx` — GDPR-compliant banner, privacy modal
-- `frontend/src/pages/Privacy.jsx` — live policy from API, consent toggle controls
-- Health endpoint updated with GDPR status and paid source configuration
-- Privacy & Data link added to Sidebar
-- 65 new tests (232 total)
+- Updated requests, Flask, Flask-CORS, python-dotenv and pytest to resolve Dependabot
+  alerts.
 
-### Phase 6 — Cloud Deployment
+## Original design
 
-- Multi-stage `Dockerfile` (Node 20 → React build → Python 3.12 slim + Gunicorn)
-- `docker-compose.yml` (dev) and `docker-compose.prod.yml` (nginx + API)
-- `nginx/nginx.conf` — SSL, gzip, security headers, upstream proxy
-- `gunicorn.conf.py` — production tuning
-- `Makefile` — 20 convenience commands
-- `deploy/aws/` — ECS Fargate task definition, rolling deploy, IAM policy
-- `deploy/gcp/` — Cloud Run YAML, deploy script
-- `deploy/setup/` — one-time infrastructure setup (ECR, ECS, Artifact Registry)
-- `.github/workflows/` — CI, AWS deploy, GCP deploy
-- `config.py` fully env-var aware; `api/__init__.py` configurable CORS + Redis rate limiting
-- `deploy/DEPLOYMENT.md` — full step-by-step guide with cost estimates
-- 69 new tests (167 total)
+What the full SalaryAxis platform was built to do, in seven phases. This code is not
+part of this repository.
 
-### Phase 5 — Frontend Integration
+### Phase 7: GDPR compliance and paid source integration
 
-- `context/AppContext.jsx` — global state, single health check, shared occupations/regions
-- `components/ErrorBoundary.jsx`, `AppLoading.jsx`, `Toast.jsx`, `ExportButton.jsx`,
-  `ChartTooltip.jsx`
-- `pages/NotFound.jsx`
-- All pages upgraded: context reads, CSV export, shareable URL params (Benchmark),
-  box-plot visual (Occupations), gap % chart (GenderGap)
-- Flask SPA catch-all correctly excludes `/api/*` paths
+- GDPR middleware: IPv4/IPv6 anonymisation, structured JSON audit logging, PII scrubbing
+  and security response headers.
+- Consent endpoints (`/consent/status`, `/consent/record`, `/privacy`), a consent banner
+  and a live privacy page.
+- Paid data source interface for LinkedIn, Glassdoor and Indeed, blended 70/30 with ONS
+  data.
 
-### Phase 4 — Frontend UI
+### Phase 6: Cloud deployment
 
-- React 18 + Vite in `frontend/`
-- Design system: dark editorial (`#0e1117` + `#f5a623` amber), DM Serif / DM Sans / DM Mono
-- `services/api.js`, `hooks/useApi.js`
-- Components: `Sidebar`, `StatCard`, `SalaryRangeBar`
-- Pages: Dashboard, Benchmark, Trends, Occupations, Regions, GenderGap
+- Multi-stage Dockerfile (React build, then Python 3.12 slim with Gunicorn), Docker
+  Compose for development and production with nginx.
+- Deploy configs for AWS ECS Fargate and Google Cloud Run, with setup scripts and a
+  deployment guide.
+- Environment-driven config, configurable CORS and Redis rate limiting.
 
-### Phase 3 — Backend REST API
+### Phase 5: Frontend integration
 
-- Flask app factory with CORS, Flask-Limiter, blueprints
-- `api/services/data_service.py` — singleton, fast CSV / slow pipeline load
-- Middleware: `error_handlers.py`, `validators.py`
-- 9 API endpoints across 5 route blueprints
-- `wsgi.py` production entry point
-- 47 new tests (97 total)
+- Global app state, error boundary, loading states, toasts and CSV export.
+- Shareable benchmark URLs, box-plot occupation view and gender gap chart.
 
-### Phase 2 — Data Processing & Analysis
+### Phase 4: Frontend UI
 
-- `data/cpi_fetcher.py` — CPIH rates, cumulative price index, `adjust_for_inflation()`
-- `pipeline/analyser.py` — distributions, Shapiro-Wilk normality, Tukey IQR outliers,
-  real salary trends, CAGR, sector aggregation
-- `pipeline/benchmarker.py` — occupation lookup, regional multipliers, experience levels,
-  fairness verdict with gap calculation
-- `pipeline/gender_analyser.py` — ONS-standard pay gap formula, YoY trends
-- 31 new tests (51 total)
+- React 18 and Vite dashboard with a dark editorial design system.
+- Pages: Dashboard, Benchmark, Trends, Occupations, Regions and Gender Gap.
 
-### Phase 1 — Data Foundation & ONS Integration
+### Phase 3: Backend REST API
 
-- `config.py` — NOMIS/ONS endpoints, SOC codes, geography codes
-- `data/ons_fetcher.py` — ASHE by occupation, time series, by region; disk cache
-- `pipeline/processor.py` — validate → normalise → enrich → aggregate → export
-- `main.py` — CLI with Rich console output
-- `utils/logger.py` — Rich logging
-- 20 tests
+- Flask app factory with CORS, rate limiting and blueprints.
+- Nine API endpoints across five route groups, plus validation and error handling.
+
+### Phase 2: Data processing and analysis
+
+- CPIH inflation adjustment.
+- Salary distributions, normality testing, outlier detection, real-terms trends and CAGR.
+- Benchmarking by occupation, region and experience, with a fair pay verdict.
+- ONS-standard gender pay gap analysis with year-on-year trends.
+
+### Phase 1: Data foundation and ONS integration
+
+- ONS NOMIS and ASHE data fetching by occupation, region and time series, with caching.
+- A processing pipeline to validate, normalise, enrich, aggregate and export.
+- A command-line interface with Rich output.
+
+[Unreleased]: https://github.com/Moghaddam-Labs/salaryaxis/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/Moghaddam-Labs/salaryaxis/releases/tag/v0.1.0
